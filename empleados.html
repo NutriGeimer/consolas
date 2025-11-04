@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empleados - Tienda Gamer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div id="alertContainer" style="position:fixed; top:20px; right:20px; z-index:9999; width:300px;"></div>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">Tienda Gamer</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Productos</a></li>
+        <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito</a></li>
+        <li class="nav-item admin-only"><a class="nav-link active" href="empleados.html">Empleados</a></li>
+        <li class="nav-item admin-only"><a class="nav-link" href="ventas.html">Ventas</a></li>
+      </ul>
+      <span id="userName" class="text-white me-3"></span>
+      <button class="btn btn-outline-light me-2" id="btnLogin" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar sesión</button>
+      <button class="btn btn-warning" id="btnRegister" data-bs-toggle="modal" data-bs-target="#registerModal">Registrarte</button>
+      <button class="btn btn-danger d-none" id="btnLogout">Cerrar sesión</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-4">
+  <h2 class="mb-3">Gestión de Empleados</h2>
+
+  <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalEmpleado">Registrar nuevo empleado</button>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Usuario</th>
+          <th>Correo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="empleadosTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Registrar Empleado -->
+<div class="modal fade" id="modalEmpleado" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white"><h5>Registrar Empleado</h5></div>
+      <div class="modal-body">
+        <input class="form-control mb-2" id="empNombre" placeholder="Nombre">
+        <input class="form-control mb-2" id="empUsuario" placeholder="Usuario">
+        <input class="form-control mb-2" id="empCorreo" placeholder="Correo">
+        <input class="form-control mb-2" id="empPass" type="password" placeholder="Contraseña">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-success" onclick="registrarEmpleado()">Registrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
